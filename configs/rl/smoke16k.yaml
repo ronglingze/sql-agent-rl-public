@@ -1,0 +1,29 @@
+# Overlay: upstream DAPO -> formal -> smoke -> smoke16k.
+# Qwen3.5-4B engine reference (pinned verl 1876b06d):
+# examples/on_policy_distillation_trainer/run_qwen3_5_4b_fsdp.sh
+# Preserve fixed micro batches of 1, FSDP2, no torch.compile, gradient
+# checkpointing, parameter/optimizer offload from the parent profiles.
+# Keep SQL interaction limits identical to formal EMA assessment.
+actor_rollout_ref:
+  actor:
+    fsdp_config:
+      entropy_checkpointing: true
+  rollout:
+    gpu_memory_utilization: 0.50
+    max_model_len: 16384
+    multi_turn:
+      max_assistant_turns: 10
+      max_tool_response_length: 2048
+
+data:
+  max_prompt_length: 4096
+  max_response_length: 12288
+
+trainer:
+  n_gpus_per_node: 2
+  sql_flywheel_defaults:
+    embedding_device: cpu
+    token_budget: 1000000
+    final_token_reserve: 262144
+    synthesis_max_tokens: 2048
+    synthesis_round_tokens: 32768

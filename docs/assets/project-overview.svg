@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="960" viewBox="0 0 640 960" role="img" aria-labelledby="title desc">
+  <title id="title">SQL-Agent-RL 串行后训练流程</title>
+  <desc id="desc">从上到下：种子任务、冷启动 SFT、SFT Model、Agentic RL、RL Model、独立评测。SFT Model 用于重估种子任务难度并初始化 RL 策略。训练反馈仅返回 RL 任务构建。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <rect x="24" y="112" width="592" height="226" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="24" y="438" width="592" height="344" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="42" y="138" text-anchor="start" font-size="17" font-weight="600" fill="#24292f">阶段 1 · 冷启动 SFT</text>
+    <text x="108" y="464" text-anchor="start" font-size="17" font-weight="600" fill="#24292f">阶段 2 · Agentic RL</text>
+
+    <g fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path d="M320 94 V155"/>
+      <path d="M320 220 V249"/>
+      <path d="M320 314 V359"/>
+      <path d="M320 414 V479"/>
+      <path d="M180 387 H78 V715 H179"/>
+      <path d="M320 548 V579"/>
+      <path d="M320 642 V677"/>
+      <path d="M320 752 V805"/>
+      <path d="M320 859 V889"/>
+    </g>
+    <path d="M460 715 H570 V514 H461" fill="none" stroke="#5484c9" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#blue)"/>
+
+    <rect x="180" y="14" width="280" height="80" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="320" y="36" font-size="16" font-weight="600" fill="#24292f">种子任务（Seed Task）</text>
+    <text x="320" y="54" font-size="13" fill="#57606a">Question · 自然语言问题</text>
+    <text x="320" y="70" font-size="13" fill="#57606a">DB · 数据库</text>
+    <text x="320" y="86" font-size="13" fill="#57606a">Gold SQL · 参考 SQL</text>
+
+    <rect x="180" y="156" width="280" height="64" rx="8" fill="#eff5ff" stroke="#5484c9"/>
+    <text x="320" y="182" font-size="17" font-weight="600" fill="#28568f">SFT 数据构建</text>
+    <text x="320" y="204" font-size="13" fill="#57606a">难度筛选 · 辅助采样与重建</text>
+
+    <rect x="180" y="250" width="280" height="64" rx="8" fill="#eff5ff" stroke="#5484c9"/>
+    <text x="320" y="276" font-size="17" font-weight="600" fill="#28568f">SFT 训练</text>
+    <text x="320" y="298" font-size="13" fill="#57606a">一次监督微调</text>
+
+    <rect x="180" y="360" width="280" height="54" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="320" y="393" font-size="17" font-weight="600" fill="#24292f">SFT Model</text>
+    <text x="332" y="433" text-anchor="start" font-size="12" fill="#57606a">重估难度</text>
+    <text x="129" y="610" font-size="12" fill="#57606a">初始化</text>
+    <text x="129" y="628" font-size="12" fill="#57606a">RL 策略</text>
+
+    <rect x="180" y="480" width="280" height="68" rx="8" fill="#eff5ff" stroke="#5484c9"/>
+    <text x="320" y="501" font-size="17" font-weight="600" fill="#28568f">RL 任务构建</text>
+    <text x="320" y="521" font-size="13" fill="#57606a">复用种子任务</text>
+    <text x="320" y="537" font-size="13" fill="#57606a">初始难度评估 · 全量原题</text>
+
+    <rect x="180" y="580" width="280" height="62" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="320" y="605" font-size="16" font-weight="600" fill="#24292f">RL Task Pool</text>
+    <text x="320" y="627" font-size="13" fill="#57606a">动态任务池</text>
+    <text x="332" y="664" text-anchor="start" font-size="12" fill="#57606a">采样任务</text>
+
+    <rect x="180" y="678" width="280" height="74" rx="8" fill="#eff5ff" stroke="#5484c9" stroke-width="1.5"/>
+    <text x="320" y="701" font-size="17" font-weight="600" fill="#28568f">在线 RL 训练</text>
+    <text x="320" y="721" font-size="13" fill="#57606a">环境交互 · 奖励计算</text>
+    <text x="320" y="739" font-size="13" fill="#57606a">DAPO 更新 · 信用分配</text>
+
+    <text x="516" y="590" font-size="12" fill="#28568f">训练集</text>
+    <text x="516" y="608" font-size="12" fill="#28568f">成功率</text>
+    <text x="516" y="626" font-size="12" fill="#28568f">Bad Case</text>
+    <text x="516" y="644" font-size="12" fill="#28568f">反馈</text>
+
+    <rect x="180" y="806" width="280" height="53" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="320" y="838" font-size="17" font-weight="600" fill="#24292f">RL Model</text>
+
+    <rect x="180" y="890" width="280" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="320" y="913" font-size="16" font-weight="600" fill="#24292f">Evaluation</text>
+    <text x="320" y="933" font-size="13" fill="#57606a">独立评测</text>
+  </g>
+</svg>

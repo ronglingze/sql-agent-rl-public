@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1000" viewBox="0 0 820 1000" role="img" aria-labelledby="title desc">
+  <title id="title">SQL-Agent-RL 整体架构</title>
+  <desc id="desc">纵向主线为 BIRD Train、冷启动 SFT、Agentic RL 和 BIRD Dev 独立评测。SFT 模型重估种子任务难度并初始化 RL 策略。数据构建、RL 采样和评测复用 SQL Environment 与答案验证器。SQL Sandbox 负责受限查询执行，验证器共用执行层。蓝色虚线为 RL 任务池的训练反馈。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5484c9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="middle" fill="#24292f">
+    <rect x="122" y="136" width="312" height="202" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="122" y="434" width="312" height="316" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="140" y="159" text-anchor="start" font-size="16" font-weight="600">阶段 1 · 冷启动 SFT</text>
+    <text x="140" y="457" text-anchor="start" font-size="16" font-weight="600">阶段 2 · Agentic RL</text>
+
+    <g fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path d="M278 108 V175"/>
+      <path d="M278 242 V265"/>
+      <path d="M278 322 V353"/>
+      <path d="M278 410 V473"/>
+      <path d="M278 539 V568"/>
+      <path d="M278 626 V656"/>
+      <path d="M278 731 V774"/>
+      <path d="M278 830 V871"/>
+      <path d="M158 382 H30 V709 H157"/>
+    </g>
+    <text x="70" y="560" font-size="12" fill="#57606a">初始化</text>
+    <text x="70" y="578" font-size="12" fill="#57606a">RL 策略</text>
+    <path d="M158 676 H106 V505 H157" fill="none" stroke="#5484c9" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#blue)"/>
+    <text x="70" y="614" font-size="11" fill="#28568f">成功率</text>
+    <text x="70" y="630" font-size="11" fill="#28568f">Bad Case</text>
+    <text x="70" y="646" font-size="11" fill="#28568f">反馈</text>
+
+    <g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round">
+      <path d="M398 209 H458 V908 H398"/>
+      <path d="M398 506 H458"/>
+      <path d="M398 694 H458"/>
+      <path d="M458 360 H482"/>
+      <path d="M458 806 H482"/>
+    </g>
+    <g fill="#94a3b8"><circle cx="458" cy="506" r="3"/><circle cx="458" cy="694" r="3"/><circle cx="458" cy="360" r="3"/><circle cx="458" cy="806" r="3"/></g>
+
+    <rect x="158" y="14" width="240" height="94" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="278" y="35" font-size="16" font-weight="600">BIRD Train · 种子任务</text>
+    <text x="278" y="55" font-size="13" fill="#57606a">Question · Evidence</text>
+    <text x="278" y="73" font-size="13" fill="#57606a">DB ID · SQLite 数据库</text>
+    <text x="278" y="91" font-size="13" fill="#57606a">Gold SQL · 参考 SQL</text>
+
+    <rect x="158" y="176" width="240" height="66" rx="8" fill="#eff5ff" stroke="#5484c9"/>
+    <text x="278" y="201" font-size="16" font-weight="600" fill="#28568f">SFT 数据构建</text>
+    <text x="278" y="222" font-size="12" fill="#57606a">难度筛选 · 辅助采样与重建</text>
+
+    <rect x="158" y="266" width="240" height="56" rx="8" fill="#eff5ff" stroke="#5484c9"/>
+    <text x="278" y="287" font-size="16" font-weight="600" fill="#28568f">LoRA SFT</text>
+    <text x="278" y="307" font-size="12" fill="#57606a">Qwen3.5-4B · ms-swift</text>
+
+    <rect x="158" y="354" width="240" height="56" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="278" y="387" font-size="17" font-weight="600">SFT Model</text>
+    <text x="289" y="427" font-size="12" text-anchor="start" fill="#57606a">重估难度</text>
+
+    <rect x="158" y="474" width="240" height="65" rx="8" fill="#eff5ff" stroke="#5484c9"/>
+    <text x="278" y="495" font-size="16" font-weight="600" fill="#28568f">RL 任务构建</text>
+    <text x="278" y="514" font-size="12" fill="#57606a">复用 BIRD Train 种子任务</text>
+    <text x="278" y="530" font-size="12" fill="#57606a">初始难度评估 · 全量原题</text>
+
+    <rect x="158" y="569" width="240" height="57" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="278" y="592" font-size="16" font-weight="600">RL Task Pool</text>
+    <text x="278" y="612" font-size="12" fill="#57606a">动态任务池</text>
+    <text x="289" y="646" text-anchor="start" font-size="12" fill="#57606a">采样任务</text>
+
+    <rect x="158" y="657" width="240" height="74" rx="8" fill="#eff5ff" stroke="#5484c9" stroke-width="1.5"/>
+    <text x="278" y="680" font-size="16" font-weight="600" fill="#28568f">在线 RL 训练</text>
+    <text x="278" y="699" font-size="12" fill="#57606a">veRL + vLLM · 多轮 Rollout</text>
+    <text x="278" y="716" font-size="12" fill="#57606a">LoRA DAPO · 信用分配</text>
+
+    <rect x="158" y="775" width="240" height="55" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="278" y="808" font-size="17" font-weight="600">RL Model</text>
+
+    <rect x="158" y="872" width="240" height="72" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="278" y="899" font-size="16" font-weight="600">Evaluation</text>
+    <text x="278" y="919" font-size="12" fill="#57606a">BIRD Dev · 独立评测</text>
+    <text x="278" y="935" font-size="12" fill="#57606a">准确率 · 纠错率 · 消融</text>
+
+    <rect x="482" y="136" width="320" height="84" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="642" y="161" font-size="16" font-weight="600">模型与交互循环</text>
+    <text x="642" y="181" font-size="13" fill="#57606a">当前模型或 Teacher</text>
+    <text x="642" y="201" font-size="12" fill="#57606a">RL 阶段复用 veRL ToolAgentLoop</text>
+    <g fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M554 220 V260"/>
+      <path d="M730 260 V220"/>
+    </g>
+    <text x="566" y="244" font-size="12" text-anchor="start" fill="#57606a">Action</text>
+    <text x="718" y="244" font-size="12" text-anchor="end" fill="#57606a">Observation</text>
+
+    <rect x="482" y="260" width="320" height="458" rx="12" fill="#f6f8fa" stroke="#5484c9"/>
+    <text x="642" y="288" font-size="17" font-weight="600" fill="#28568f">SQL Environment</text>
+    <text x="642" y="309" font-size="12" fill="#57606a">每条轨迹绑定 DB ID</text>
+    <rect x="500" y="326" width="284" height="192" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="642" y="349" font-size="14" font-weight="600">四个工具（复用与适配）</text>
+    <g font-size="13" font-weight="500" fill="#28568f">
+      <rect x="514" y="360" width="256" height="30" rx="5" fill="#eff5ff"/><text x="642" y="380">list_tables()</text>
+      <rect x="514" y="397" width="256" height="30" rx="5" fill="#eff5ff"/><text x="642" y="417">get_schema(tables)</text>
+      <rect x="514" y="434" width="256" height="30" rx="5" fill="#eff5ff"/><text x="642" y="454">execute_sql(sql)</text>
+      <rect x="514" y="471" width="256" height="30" rx="5" fill="#eff5ff"/><text x="642" y="491">submit_sql(sql)</text>
+    </g>
+    <g fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M568 518 V595"/>
+      <path d="M716 518 V538"/>
+    </g>
+    <rect x="648" y="539" width="136" height="48" rx="7" fill="#eff5ff" stroke="#5484c9"/>
+    <text x="716" y="558" font-size="13" font-weight="600" fill="#28568f">SQL Sandbox</text>
+    <text x="716" y="575" font-size="11" fill="#57606a">权限 · Worker · 超时</text>
+    <path d="M716 587 V595" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="500" y="596" width="136" height="59" rx="7" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="568" y="619" font-size="15" font-weight="600">M-Schema</text>
+    <text x="568" y="638" font-size="12" fill="#57606a">结构与样例值</text>
+    <rect x="648" y="596" width="136" height="59" rx="7" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="716" y="619" font-size="15" font-weight="600">SQLite</text>
+    <text x="716" y="638" font-size="12" fill="#57606a">BIRD 只读数据库</text>
+    <text x="642" y="675" font-size="12" fill="#57606a">有界并发 · 结果截断 · 轨迹隔离</text>
+    <text x="642" y="697" font-size="12" fill="#57606a">有效提交或预算耗尽后结束</text>
+
+    <path d="M642 718 V757" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="654" y="742" text-anchor="start" font-size="12" fill="#57606a">最终 SQL</text>
+    <rect x="482" y="758" width="320" height="98" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="642" y="784" font-size="16" font-weight="600">Verifier / Reward Function</text>
+    <text x="642" y="805" font-size="12" fill="#57606a">经 Sandbox 执行并比较完整结果</text>
+    <text x="642" y="826" font-size="12" fill="#57606a">独立验证 · 基线奖励 0 / 1</text>
+    <text x="642" y="844" font-size="11" fill="#57606a">Gold SQL 不进入解题上下文</text>
+
+    <path d="M802 804 H812 V563 H785" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <g font-size="11" fill="#57606a" text-anchor="start">
+      <path d="M489 893 H523" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <text x="532" y="897">复用环境与验证器</text>
+      <path d="M489 918 H523" stroke="#5484c9" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="532" y="922">RL 训练反馈（仅更新任务池）</text>
+      <path d="M489 943 H523" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+      <text x="532" y="947">主流程 / 模型交互</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="310" viewBox="0 0 640 310" role="img" aria-labelledby="title desc">
+  <title id="title">M-Schema 构建与缓存</title>
+  <desc id="desc">SQLite 与 BIRD 字段描述共同生成结构文本，提前缓存，工具按需读取。</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="24" y="12" width="284" height="58" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="166" y="37" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">SQLite</text><text x="166" y="59" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">表结构 · 主外键 · 样例值</text>
+    <rect x="332" y="12" width="284" height="58" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="474" y="37" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">BIRD Description</text><text x="474" y="59" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">字段含义</text>
+    <path d="M166 70 V88 H474 V70" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M320 88 V106" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="136" y="110" width="368" height="56" rx="9" fill="#edf4fd" stroke="#769bc8" stroke-width="1.4"/><text x="320" y="134" font-size="17" font-weight="600" fill="#315f98" text-anchor="middle">M-Schema</text><text x="320" y="156" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">复用官方实现</text>
+    <path d="M320 166 V182" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="136" y="186" width="368" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="320" y="206" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">Schema Cache</text><text x="320" y="228" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">按 DB ID 与表名缓存</text>
+    <path d="M320 234 V250" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="136" y="254" width="368" height="44" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="320" y="272" font-size="16" font-weight="600" fill="#1f2937" text-anchor="middle">get_schema(tables)</text><text x="320" y="294" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">按需读取指定表</text>
+  </g>
+</svg>

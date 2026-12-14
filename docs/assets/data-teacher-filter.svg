@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="378" viewBox="0 0 640 378" role="img" aria-labelledby="title desc">
+<title id="title">三层轨迹过滤</title><desc id="desc">依次检查规则、执行和质量，任一步不合格则淘汰。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/></marker></defs>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="90" y="12" width="460" height="42" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="320" y="39" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">原始交互轨迹（普通 Self / 辅助 Self）</text>
+<path d="M320 54 V72" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="90" y="76" width="460" height="56" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="320" y="99" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">1. Rule-based Filter</text><text x="320" y="120" text-anchor="middle" font-size="13" fill="#64748b">协议 · 去重 · 长度 · 重复调用</text>
+<path d="M320 132 V150" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="90" y="154" width="460" height="56" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="320" y="177" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">2. Execution Filter</text><text x="320" y="198" text-anchor="middle" font-size="13" fill="#64748b">最终 SQL 正确 · 工具日志真实</text>
+<path d="M320 210 V228" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="90" y="232" width="460" height="56" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="320" y="255" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">3. Quality Filter</text><text x="320" y="276" text-anchor="middle" font-size="13" fill="#64748b">辅助 Think 重建 · Qwen Judge</text>
+<path d="M320 288 V306" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="90" y="310" width="460" height="42" rx="9" fill="#edf4fd" stroke="#769bc8" stroke-width="1.2"/><text x="320" y="337" text-anchor="middle" fill="#315f98" font-size="16" font-weight="600">SFT Dataset</text>
+<text x="320" y="370" text-anchor="middle" font-size="13" fill="#64748b">任一环节不合格即淘汰，记录原因</text>
+</g></svg>

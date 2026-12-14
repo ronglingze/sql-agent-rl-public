@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="468" viewBox="0 0 720 468" role="img" aria-labelledby="title desc">
+<title id="title">动态 RL 任务池</title><desc id="desc">初次评估后按成功率安排采样；实际训练组检查奖励差异，持续失败题周期性扩增。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/></marker></defs>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="170" y="12" width="380" height="56" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="360" y="35" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">SFT Model Rollout</text><text x="360" y="56" text-anchor="middle" font-size="13" fill="#64748b">初次评估任务成功率</text>
+<path d="M360 68 V84 H120 V104" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M360 84 V104" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M360 84 H600 V104" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="20" y="108" width="200" height="56" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="120" y="131" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">全部失败</text><text x="120" y="152" text-anchor="middle" font-size="13" fill="#64748b">低频复测</text>
+<rect x="260" y="108" width="200" height="56" rx="9" fill="#edf4fd" stroke="#769bc8" stroke-width="1.2"/><text x="360" y="131" text-anchor="middle" fill="#315f98" font-size="16" font-weight="600">部分成功</text><text x="360" y="152" text-anchor="middle" font-size="13" fill="#64748b">优先采样</text>
+<rect x="500" y="108" width="200" height="56" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="600" y="131" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">全部成功</text><text x="600" y="152" text-anchor="middle" font-size="13" fill="#64748b">降低频率</text>
+<path d="M120 164 V184 H360 V200" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M360 164 V200" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 164 V184 H360" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="180" y="204" width="360" height="48" rx="9" fill="#edf4fd" stroke="#769bc8" stroke-width="1.2"/><text x="360" y="234" text-anchor="middle" fill="#315f98" font-size="16" font-weight="600">RL Task Pool</text>
+<path d="M360 252 V272" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="180" y="276" width="360" height="56" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="360" y="299" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">在线 RL Rollout</text><text x="360" y="320" text-anchor="middle" font-size="13" fill="#64748b">检查实际组内奖励与优势</text>
+<path d="M360 332 V352" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="180" y="356" width="360" height="56" rx="9" fill="#fff" stroke="#d7dee8" stroke-width="1.2"/><text x="360" y="379" text-anchor="middle" fill="#1f2937" font-size="16" font-weight="600">周期性处理持续失败任务</text><text x="360" y="400" text-anchor="middle" font-size="13" fill="#64748b">诊断 → 检索 / 合成 → 验证</text>
+<path d="M540 384 H694 V228 H544" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="622" y="374" text-anchor="middle" font-size="13" fill="#64748b">新题入池</text>
+<path d="M180 304 H24 V228 H176" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="97" y="294" text-anchor="middle" font-size="13" fill="#64748b">更新成功率</text>
+<text x="360" y="446" text-anchor="middle" font-size="13" fill="#64748b">原题保留复测；训练反馈不触发再次 SFT</text>
+</g></svg>

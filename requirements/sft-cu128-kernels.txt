@@ -1,0 +1,4 @@
+# Optional. Linux x86_64, CPython 3.12, Torch 2.10.0+cu128, CXX11 ABI=True.
+# Third-party Astral build. Install separately with --no-deps --only-binary=:all:.
+--index-url https://wheels.astral.sh/simple/cu128/
+causal-conv1d==1.7.0+cu.12.8.torch.2.10 --hash=sha256:5440e1a3226340d93ef5d9022d13d6d9966f5609d6e863c0751150a951aed8d7

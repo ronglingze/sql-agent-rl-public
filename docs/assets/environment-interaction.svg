@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="438" viewBox="0 0 720 438" role="img" aria-labelledby="title desc">
+  <title id="title">多轮工具交互示例</title>
+  <desc id="desc">每一轮由模型发出工具调用，环境返回反馈，模型依据反馈选择下一步。</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="176" y="27" font-size="17" font-weight="600" fill="#315f98" text-anchor="middle">模型 · Action</text>
+    <text x="544" y="27" font-size="17" font-weight="600" fill="#315f98" text-anchor="middle">环境 · Observation</text>
+    <text x="19" y="70" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">1</text>
+    <rect x="36" y="42" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="176" y="72" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">list_tables()</text>
+    <rect x="404" y="42" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="544" y="72" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">customers、orders</text>
+    <path d="M321 58 H399" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M399 74 H321" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M176 90 V104" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <text x="19" y="134" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">2</text>
+    <rect x="36" y="106" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="176" y="136" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">get_schema(["orders"])</text>
+    <rect x="404" y="106" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="544" y="136" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">字段与样例值</text>
+    <path d="M321 122 H399" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M399 138 H321" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M176 154 V168" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <text x="19" y="198" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">3</text>
+    <rect x="36" y="170" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="176" y="200" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">execute_sql(错误 SQL)</text>
+    <rect x="404" y="170" width="280" height="48" rx="9" fill="#edf4fd" stroke="#769bc8" stroke-width="1.4"/><text x="544" y="200" font-size="15" font-weight="600" fill="#315f98" text-anchor="middle">报错：不存在 price 字段</text>
+    <path d="M321 186 H399" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M399 202 H321" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M176 218 V232" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <text x="19" y="262" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">4</text>
+    <rect x="36" y="234" width="280" height="48" rx="9" fill="#edf4fd" stroke="#769bc8" stroke-width="1.4"/><text x="176" y="264" font-size="15" font-weight="600" fill="#315f98" text-anchor="middle">execute_sql(修正 SQL)</text>
+    <rect x="404" y="234" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="544" y="264" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">客户 ID，例如 102</text>
+    <path d="M321 250 H399" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M399 266 H321" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M176 282 V296" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <text x="19" y="326" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">5</text>
+    <rect x="36" y="298" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="176" y="328" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">submit_sql(最终 SQL)</text>
+    <rect x="404" y="298" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="544" y="328" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">记录提交，结束轨迹</text>
+    <path d="M321 314 H399" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M399 330 H321" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <path d="M544 346 V372" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+    <rect x="404" y="376" width="280" height="48" rx="9" fill="#ffffff" stroke="#d7dee8" stroke-width="1.1"/><text x="544" y="396" font-size="16" font-weight="600" fill="#1f2937" text-anchor="middle">Verifier</text><text x="544" y="418" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">后台独立评分</text>
+    <text x="36" y="401" font-size="13" font-weight="400" fill="#64748b" text-anchor="start">示例轨迹，非固定调用顺序</text>
+  </g>
+</svg>

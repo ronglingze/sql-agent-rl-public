@@ -1,0 +1,5 @@
+# Third-party Astral GPU wheel index (not an upstream Dao-AILab release).
+# Only for Python 3.12 / torch 2.11.0+cu130 / CXX11 ABI=True.
+# Install separately with --no-deps --only-binary=:all: after checking Torch.
+--index-url https://wheels.astral.sh/simple/cu130/
+causal-conv1d==1.7.0+cu.13.0.torch.2.11

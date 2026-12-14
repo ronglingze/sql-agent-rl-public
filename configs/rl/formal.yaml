@@ -1,0 +1,127 @@
+algorithm:
+  adv_estimator: grpo
+  use_kl_in_reward: false
+  filter_groups:
+    enable: true
+    metric: acc
+    max_num_gen_batches: 3
+  sql_finestep:
+    gamma: 0.98
+    beta: 0.5
+    outcome_weight: 0.5
+    epsilon: 1.0e-8
+
+actor_rollout_ref:
+  model:
+    lora_rank: 64
+    lora_alpha: 32
+    target_modules: all-linear
+    exclude_modules: '.*\.visual(?:\..*)?'
+    enable_gradient_checkpointing: true
+    use_remove_padding: true
+  actor:
+    strategy: fsdp2
+    # Qwen3.5 upstream FSDP example disables actor torch.compile.
+    use_torch_compile: false
+    freeze_vision_tower: true
+    use_kl_loss: false
+    clip_ratio_low: 0.2
+    clip_ratio_high: 0.28
+    clip_ratio_c: 10.0
+    entropy_coeff: 0
+    grad_clip: 1.0
+    loss_agg_mode: token-mean
+    ppo_epochs: 1
+    ppo_mini_batch_size: 8
+    use_dynamic_bsz: true
+    ppo_max_token_len_per_gpu: 16384
+    optim:
+      lr: 3.0e-6
+      lr_warmup_steps: 10
+      weight_decay: 0.1
+    fsdp_config:
+      model_dtype: bf16
+      reshard_after_forward: true
+      param_offload: false
+      optimizer_offload: false
+    checkpoint:
+      save_lora_only: true
+  rollout:
+    name: vllm
+    calculate_log_probs: true
+    dtype: bfloat16
+    n: 4
+    seed: 42
+    temperature: 1.0
+    top_p: 1.0
+    top_k: -1
+    tensor_model_parallel_size: 1
+    gpu_memory_utilization: 0.6
+    enable_chunked_prefill: true
+    max_num_batched_tokens: 16384
+    max_model_len: 16384
+    load_format: safetensors
+    layered_summon: true
+    log_prob_use_dynamic_bsz: true
+    log_prob_max_token_len_per_gpu: 16384
+    agent:
+      default_agent_loop: bird_train_sql
+      num_workers: 1
+    multi_turn:
+      enable: true
+      max_assistant_turns: 10
+      max_tool_response_length: 2048
+      max_parallel_calls: 1
+      format: qwen3_coder
+      use_inference_chat_template: false
+      tokenization_sanity_check_mode: strict
+
+data:
+  train_batch_size: 8
+  gen_batch_size: 16
+  max_prompt_length: 4096
+  max_response_length: 12288
+  filter_overlong_prompts: false
+  seed: 42
+
+trainer:
+  sql_strict_updates: true
+  sql_skip_limit: 5
+  sql_flywheel: null
+  sql_flywheel_defaults:
+    initial_tasks_per_batch: null
+    final_tasks_per_batch: 1
+    round_steps: 100
+    rounds: 3
+    skip_limit: 5
+    retest_limit: 288
+    environment_retries: 1
+    token_budget: 0
+    final_token_reserve: 0
+    synthesis_backend: self
+    synthesis_max_tokens: 2048
+    synthesis_round_tokens: 32768
+    api_requests: 0
+    reserve_train_source: null
+    embedding_model: null
+    embedding_device: cuda:0
+    embedding_batch: 256
+    embedding_length: 2048
+    embedding_cache: .cache/sql-embedding/vectors.sqlite3
+    embedding_min_similarity: 0.90
+  use_v1: false
+  nnodes: 1
+  n_gpus_per_node: 2
+  save_freq: 20
+  total_training_steps: 300
+  total_epochs: 900
+  val_before_train: false
+  test_freq: -1
+  resume_mode: disable
+  logger: [console]
+  project_name: sql-agent-rl
+
+ray_kwargs:
+  ray_init:
+    address: local
+    include_dashboard: false

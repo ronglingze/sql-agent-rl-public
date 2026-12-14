@@ -1,0 +1,4 @@
+# Linux x86_64 / Python 3.12; 2026-12-09 CPU acceptance baseline.
+# Project direct dependencies remain in pyproject.toml.
+# Known transitive version, not a complete lock.
+numpy==2.5.5

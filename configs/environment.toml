@@ -1,0 +1,36 @@
+# docs/02-environment.md, first implementation defaults.
+[interaction]
+max_trajectory_tokens = 16384
+max_prompt_tokens = 4096
+max_response_tokens = 12288
+max_assistant_tokens = 8192
+max_regular_turn_tokens = 2048
+max_final_turn_tokens = 3072
+max_assistant_turns = 10
+max_parallel_tool_calls = 1
+max_tool_response_tokens = 2048
+trajectory_timeout_seconds = 500
+preserve_thinking = true
+
+[execution]
+query_timeout_seconds = 30
+connection_timeout_seconds = 10
+terminate_wait_seconds = 5
+kill_wait_seconds = 2
+workers = 8
+preview_rows = 30
+environment_retries = 2
+max_result_rows = 100000
+max_result_bytes = 67108864
+worker_address_space_bytes = 2147483648
+
+[schema]
+collected_example_values = 5
+displayed_example_values = 3
+
+# docs/06-evaluation.md, BIRD Dev greedy decoding.
+[evaluation]
+temperature = 0.0
+top_p = 1.0
+top_k = -1
+seed = 42

@@ -1,0 +1,7 @@
+# Linux x86_64 / Python 3.12 / cu128; 2026-12-09 GPU smoke baseline.
+# Known installed transitive versions; not a complete lock.
+numpy==2.5.4
+accelerate==1.16.0
+peft==0.22.0
+triton==3.6.0
+transformers-stream-generator==0.0.5

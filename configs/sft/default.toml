@@ -1,0 +1,38 @@
+# Single GPU. Use scripts/02_sft/train.py.
+[swift]
+tuner_type = "lora"
+torch_dtype = "bfloat16"
+model_type = "qwen3_5"
+template = "qwen3_5"
+learning_rate = 0.0001
+lora_rank = 8
+lora_alpha = 32
+target_modules = "all-linear"
+preserve_thinking = true
+loss_scale = "default+ignore_empty_think"
+gradient_checkpointing = true
+deepspeed = "zero2"
+attn_impl = "flash_attn"
+packing = true
+packing_length = 16384
+max_length = 16384
+group_by_length = false
+lazy_tokenize = false
+strict = true
+truncation_strategy = "delete"
+split_dataset_ratio = 0.0
+per_device_train_batch_size = 1
+per_device_eval_batch_size = 1
+# Native packing counts packs, not trajectories.
+gradient_accumulation_steps = 3
+num_train_epochs = 1
+warmup_ratio = 0.05
+eval_strategy = "steps"
+eval_steps = 50
+save_steps = 50
+save_total_limit = 2
+logging_steps = 5
+dataset_num_proc = 4
+dataloader_num_workers = 4
+report_to = "none"
+seed = 42

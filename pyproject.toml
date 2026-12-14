@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-agent-rl"
+version = "0.1.0"
+description = "Shared infrastructure for SQL agent post-training"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+dependencies = ["sqlglot==30.3.0"]
+
+[project.optional-dependencies]
+spider = ["sqlparse==0.5.5"]
+dev = ["pytest==8.4.2", "func-timeout==4.3.5"]
+qwen = ["transformers==5.9.0", "tokenizers==0.22.2", "jinja2==3.1.6"]
+teacher = ["openai==2.41.1", "httpx==0.28.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers -ra"
+markers = [
+    "mock: uses a substitute for an external service or backend",
+    "integration: exercises real resources such as SQLite, BIRD, an API or a training backend",
+]
+
+[tool.setuptools.package-data]
+"sql_agent_rl.evaluation.benchmarks._spider" = ["LICENSE"]
+"sql_agent_rl" = ["revisions.toml"]
+"sql_agent_rl.environment._mschema" = ["LICENSE"]
+"sql_agent_rl.environment._bird" = ["LICENSE"]

@@ -1,0 +1,19 @@
+[model]
+base_revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+
+[bird]
+raw_train_sha256 = "abf17d3def22f56f41b3e139b94bba3fa4a986280abcbf6df2d7f30150695520"
+train_revision = "4068469807b255fcfc0816bdd520946fe460d256"
+scorer_commit = "faf754671f5b850e1b4d1ff870db37a6a2480df6"
+train_sha256 = "2ee64aa593e1adc59be7d5b9ce2395372a8ee27fdd94a3fb4d2fe09f3cd34bc8"
+dev_databases = [
+    "california_schools", "card_games", "codebase_community", "debit_card_specializing",
+    "european_football_2", "financial", "formula_1", "student_club", "superhero",
+    "thrombosis_prediction", "toxicology",
+]
+
+[rl]
+verl_commit = "1876b06d0a3e4e71e06230be10af14492ca8a75b"
+# Upstream provenance for third_party/verl-recipe and its frozen run snapshots.
+recipe_commit = "d0c3723980b98543b00d0e9feb4c0379dbcf808e"
+uv_version = "0.13.13"
